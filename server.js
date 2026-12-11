@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express=require('express'),mysql=require('mysql2/promise'),bcrypt=require('bcryptjs'),jwt=require('jsonwebtoken'),multer=require('multer'),path=require('path'),fs=require('fs');
 const env=process.env,S=env.JWT_SECRET||'dev',DB=env.DB_NAME||'careertrack';
-const cfg={host:env.DB_HOST||'localhost',port:+env.DB_PORT||3306,user:env.DB_USER||'root',password:env.DB_PASSWORD||''};
+const cfg={host:env.DB_HOST||'localhost',port:+env.DB_PORT||3306,user:env.DB_USER||'root',password:env.DB_PASSWORD||'',allowPublicKeyRetrieval:true};
 let pool;const q=(s,p)=>pool.query(s,p).then(r=>r[0]);
 fs.mkdirSync('uploads',{recursive:true});
 const up=multer({dest:'uploads/',limits:{fileSize:2e6},fileFilter:(r,f,cb)=>cb(null,f.mimetype==='application/pdf')});
