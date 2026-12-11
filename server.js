@@ -134,4 +134,4 @@ const DEMO=[
  }
  for(const[t,,,k] of DEMO)await q("UPDATE internships SET skills=? WHERE title=? AND (skills IS NULL OR skills='')",[k,t]);
  app.listen(env.PORT||3000,()=>console.log('CareerTrack running -> http://localhost:'+(env.PORT||3000)));
- }catch(e){console.error('\nDATABASE ERROR: '+e.message+'\nXAMPP Control Panel e MySQL "Start" korecho? .env e DB_PASSWORD thik ache?');process.exit(1)}})();
+ }catch(e){console.error('\nDATABASE ERROR: '+(e.message||e.code||String(e))+'\ncode='+e.code+' errno='+e.errno+'\nTrying: host='+cfg.host+' port='+cfg.port+' user='+cfg.user+' db='+DB+' passwordSet='+!!cfg.password+'\nCheck DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME variables (XAMPP: start MySQL).');process.exit(1)}})();
